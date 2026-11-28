@@ -25,9 +25,9 @@ CONFIG_PACKAGE_luci-app-passwall2_Iptables_Transparent_Proxy=n
 # Nftables 透明代理自动带上 chinadns-ng
 CONFIG_PACKAGE_luci-app-passwall2_Nftables_Transparent_Proxy=y
 CONFIG_PACKAGE_luci-app-passwall2_INCLUDE_Haproxy=y
-# 【fork 定制】额外启用 Hysteria（QUIC 抗干扰）与 NaiveProxy（HTTP/2 伪装）
-CONFIG_PACKAGE_luci-app-passwall2_INCLUDE_Hysteria=y
-CONFIG_PACKAGE_luci-app-passwall2_INCLUDE_NaiveProxy=y
+# 注：passwall2 新版 Makefile 已移除 INCLUDE_Hysteria / INCLUDE_NaiveProxy 独立核心选项，
+#     Hysteria2 由 sing-box 核心内置支持，Naive 协议走 Xray 的 naive 传输或 sing-box，
+#     故此处不再声明（声明也只会被 defconfig 静默丢弃）。
 CONFIG_PACKAGE_luci-app-passwall2_INCLUDE_Shadowsocks_Rust_Client=y
 CONFIG_PACKAGE_luci-app-passwall2_INCLUDE_ShadowsocksR_Libev_Client=y
 CONFIG_PACKAGE_luci-app-passwall2_INCLUDE_Simple_Obfs=y
