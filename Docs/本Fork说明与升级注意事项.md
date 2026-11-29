@@ -13,7 +13,7 @@
 ### 已移除（相对上游 PLUS）
 | 组件 | 移除原因 |
 |---|---|
-| OpenClash | 与 PassWall2 冲突，统一用 PassWall2 |
+| PassWall2 | 与 OpenClash 冲突，统一用 OpenClash |
 | Docker 全家桶（dockerman / docker / dockerd / compose / tini / kmod-veth / kmod-ikconfig / kmod-nf-ipvs） | 1GB 内存不跑容器 |
 | AdGuard Home | 已有 adblock + dnsmasq |
 | DDNS（luci-app-ddns + 4 个服务商子包） | 已有 frp / tailscale / cloudflared 三条通道 |
@@ -28,7 +28,7 @@
 | `tailscale`（官方 CLI 版） | 内网穿透 / 组网。不装第三方 luci-app-tailscale —— 它与官方包的 init/config 冲突、UCI schema 不兼容 |
 | `frpc` + `luci-app-frpc` | 对接自建 frps |
 | `cloudflared` + `luci-app-cloudflared` | Cloudflare Tunnel（服务默认不启用） |
-| PassWall2 完整核心 | sing-box / xray 双核心 + geoip/geosite |
+| OpenClash | 主力透明代理（meta 内核按需下载），替代原 PassWall2 |
 
 ### 继承上游的新能力
 - **Qualcomm PPE 开源硬件加速 + Linux flowtable 硬件卸载**（取代旧的 QSDK NSS offload）
