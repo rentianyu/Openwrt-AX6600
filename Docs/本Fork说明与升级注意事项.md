@@ -20,7 +20,7 @@
 | WireGuard（kmod-wireguard / wireguard-tools / luci-proto-wireguard） | 改用 Tailscale |
 | Samba4 文件共享 | 不用 SMB |
 | **USB 打印机组**（kmod-usb-printer / printer-support / p910nd / luci-app-p910nd） | 家用为 WiFi 网络打印机，走 IPP 631 / RAW 9100 直连打印机，不经过路由器 |
-| wolplus | 上游已由 wolultra 取代 |
+| wolplus / wolultra | WOL 网络唤醒工具，用不上（家里电脑走智能插座电源方案）|
 
 ### 新增（相对上游）
 | 组件 | 用途 |
