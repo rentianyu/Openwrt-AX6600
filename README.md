@@ -3,12 +3,19 @@
 OpenWrt / AX6600 / IPQ6010 / JDCloud RE-CS-02 / PPE / Router Firmware / Cloud Build
 > 基于 OpenWrt / ImmortalWrt 的定制固件，适配 JDCloud RE-CS-02（京东云雅典娜 AX6600），全面迁移至 Linux 6.18 LTS 内核，集成 Qualcomm PPE 开源硬件加速、SONiC FullCone NAT1 与 GitHub Actions 极速云编译
 
-[![Stars](https://img.shields.io/github/stars/ones20250/Openwrt-AX6600?style=flat&logo=github&label=Stars)](https://github.com/ones20250/Openwrt-AX6600/stargazers)
-[![Downloads](https://img.shields.io/github/downloads/ones20250/Openwrt-AX6600/total?logo=github&label=%E4%B8%8B%E8%BD%BD%E9%87%8F)](https://github.com/ones20250/Openwrt-AX6600/releases)
-[![Build](https://img.shields.io/github/actions/workflow/status/ones20250/Openwrt-AX6600/QCA-ALL.yml?label=%E7%BC%96%E8%AF%91)](https://github.com/ones20250/Openwrt-AX6600/actions)
-[![Release Date](https://img.shields.io/github/release-date/ones20250/Openwrt-AX6600?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83)](https://github.com/ones20250/Openwrt-AX6600/releases)
+[![Stars](https://img.shields.io/github/stars/rentianyu/Openwrt-AX6600?style=flat&logo=github&label=Stars)](https://github.com/rentianyu/Openwrt-AX6600/stargazers)
+[![Downloads](https://img.shields.io/github/downloads/rentianyu/Openwrt-AX6600/total?logo=github&label=%E4%B8%8B%E8%BD%BD%E9%87%8F)](https://github.com/rentianyu/Openwrt-AX6600/releases)
+[![Build](https://img.shields.io/github/actions/workflow/status/rentianyu/Openwrt-AX6600/QCA-ALL.yml?label=%E7%BC%96%E8%AF%91)](https://github.com/rentianyu/Openwrt-AX6600/actions)
+[![Release Date](https://img.shields.io/github/release-date/rentianyu/Openwrt-AX6600?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83)](https://github.com/rentianyu/Openwrt-AX6600/releases)
 
-[👉 进入项目主页](https://github.com/ones20250/Openwrt-AX6600)
+[👉 进入项目主页](https://github.com/rentianyu/Openwrt-AX6600)
+
+> [!IMPORTANT]
+> **这是个人定制 fork，与上游有两处根本差异，装机前务必先读 [本 Fork 说明与升级注意事项](Docs/本Fork说明与升级注意事项.md)**
+> 1. **只构建 PLUS 版**，不产出 PURE。
+> 2. **PLUS 内容已裁剪**：保留 PassWall2，移除 OpenClash / Docker / AdGuard Home / DDNS / WireGuard / Samba / USB 打印组件；新增 Tailscale / frpc / cloudflared。
+> 3. 升级到 PPE 架构后**必须精准清理旧 NSS 防火墙钩子**（`firewall.qcanssecm`），命令见上述文档。
+
 ---
 
 ## ⭐ 项目特点
@@ -33,15 +40,14 @@ OpenWrt / AX6600 / IPQ6010 / JDCloud RE-CS-02 / PPE / Router Firmware / Cloud Bu
 
 | 版本 | 下载入口 | 适合场景 |
 |------|----------|----------|
-| 🍃 `PURE` 纯净版 | 🎯 **[👉 下载最新 PURE 固件](https://github.com/ones20250/Openwrt-AX6600/releases?q=PURE&expanded=true)** | 轻量稳定，日常推荐，插件按需自装 |
-| 🚀 `PLUS` 版 | 🎯 **[👉 下载最新 PLUS 固件](https://github.com/ones20250/Openwrt-AX6600/releases?q=PLUS&expanded=true)** | OpenClash / PassWall2 / Docker / AdGuard Home 开箱即用 |
+| 🚀 `PLUS` 版（本 fork 唯一构建版本） | 🎯 **[👉 下载最新 PLUS 固件](https://github.com/rentianyu/Openwrt-AX6600/releases?q=PLUS&expanded=true)** | PassWall2 / Tailscale / frpc / cloudflared / DoH / PPE 加速 开箱即用（不含 OpenClash、Docker、AdGuard、DDNS、WireGuard、Samba、打印组件） |
 
 > ⭐ 固件对你有用的话，顺手点个 Star —— 这是对持续维护最好的支持！
 
-> 💡 打开后列表**最上方**即为该版本最新固件；也可浏览 [全部 Releases](https://github.com/ones20250/Openwrt-AX6600/releases)。
+> 💡 打开后列表**最上方**即为该版本最新固件；也可浏览 [全部 Releases](https://github.com/rentianyu/Openwrt-AX6600/releases)。
 
 📦 **刷机救砖全家桶**
-👉 **[点击下载刷机文件](https://github.com/ones20250/Openwrt-AX6600/releases/tag/Router-Flashing-Files)**
+👉 **[点击下载刷机文件](https://github.com/rentianyu/Openwrt-AX6600/releases/tag/Router-Flashing-Files)**
 
 > 包含：不死 U-Boot（亚瑟/雅典娜通用）、双分区 GPT 分区表、原厂还原固件、USB 9008 救砖工具、TTL 接线图、图文刷机教程
 
@@ -52,9 +58,9 @@ OpenWrt / AX6600 / IPQ6010 / JDCloud RE-CS-02 / PPE / Router Firmware / Cloud Bu
 | 说明 | 详情 |
 |------|------|
 | **编译时间** | 显示的时间为编译开始时间，用于对应上游源码版本 |
-| **版本划分** | 默认同时构建 `PURE` 纯净版与 `PLUS` 版 |
+| **版本划分** | 本 fork **只构建 `PLUS` 版**（下文 PURE 相关说明保留供参考） |
 | **基础功能** | 纯净版保持当前轻量配置，包含完整网络功能栈 |
-| **扩展插件** | Plus 版额外集成 OpenClash、PassWall2、Docker / Dockerman、AdGuard Home、DDNS、ttyd 终端、UPnP 等常用组件，也可通过自定义配置 `.config` 文件增加插件 |
+| **扩展插件** | Plus 版集成 PassWall2、ttyd 终端、UPnP、分区扩容（partexp）、网络唤醒（wolultra），并额外加入 Tailscale / frpc / cloudflared；**不含 OpenClash（与 PassWall2 冲突）、Docker、AdGuard Home、DDNS、WireGuard、Samba、USB 打印组件** |
 | **硬件平台** | 基于 QUALCOMMAX（IPQ6010）架构 |
 | **性能优化** | 针对 IPQ6010 平台进行网络性能调优 |
 
@@ -63,7 +69,7 @@ OpenWrt / AX6600 / IPQ6010 / JDCloud RE-CS-02 / PPE / Router Firmware / Cloud Bu
 | 版本 | 适合人群 | 预置内容 |
 |------|----------|----------|
 | `PURE` 纯净版 | 希望系统轻量、稳定，按需自行安装插件的用户 | 保持当前配置，预装基础网络与常用管理插件 |
-| `PLUS` 版 | 希望刷完即用常见扩展服务的用户 | 在纯净版基础上增加 OpenClash、PassWall2、Docker / Dockerman、AdGuard Home、DDNS、ttyd 终端、UPnP，以及分区扩容（partexp）、网络唤醒（wolultra）等实用插件 |
+| `PLUS` 版 | 本 fork 唯一版本 | PassWall2、ttyd 终端、UPnP、分区扩容（partexp）、网络唤醒（wolultra）、Tailscale、frpc、cloudflared、DoH；**已移除** OpenClash / Docker / AdGuard / DDNS / WireGuard / Samba / USB 打印组件 |
 
 > 💡 Releases 中的文件名会包含 `pure` 或 `plus`，请按需求下载对应版本。
 
@@ -92,6 +98,7 @@ Releases 页面每个版本包含以下文件（PURE 与 PLUS 分开发布，Rel
 > ⚠️ **重要提示：** 以下操作涉及 U-Boot 和分区修改，**请务必先备份重要数据**，谨慎操作！
 
 ### 详细教程
+- 📖 **[本 Fork 说明与升级注意事项 →](Docs/本Fork说明与升级注意事项.md)**（定制清单 / 本机分区实测 / NSS 遗留项清理命令 / 刷机后回归清单）
 - 📖 **[保留配置升级与 Docker 备份恢复指南 →](Docs/AX6600保留配置升级与Docker备份恢复指南.md)**（升级前分区体检 / Docker 数据全量备份 / 保留配置升级 / NSS 遗留项精准清理 / 验收全流程）
 - 📖 **[完整刷机救砖教程 →](Docs/刷机救砖教程.md)**（开 SSH / 备份分区 / 刷 U-Boot / 9008 救砖全流程，推荐新手通读）
 
@@ -194,7 +201,7 @@ Releases 页面每个版本包含以下文件（PURE 与 PLUS 分开发布，Rel
 ### 版本与验证建议
 
 - `PURE`：推荐作为日常稳定版，保持当前轻量配置。
-- `PLUS`：Plus 版会额外集成 OpenClash、PassWall2、Docker / Dockerman、AdGuard Home、DDNS、ttyd、UPnP 等，固件体积和运行资源占用都会明显高于纯净版。
+- `PLUS`：本 fork 的 PLUS 版集成 PassWall2、ttyd、UPnP、partexp、wolultra、Tailscale、frpc、cloudflared、DoH；已裁掉 OpenClash / Docker / AdGuard / DDNS / WireGuard / Samba / 打印组件，体积与内存占用均低于上游 PLUS。
 - 手动测试时可在 `WRT-TEST` 工作流选择 `PROFILE=PURE` 或 `PROFILE=PLUS`；建议 Plus 版发布前至少先用 `TEST=true` 生成最终 `.config`，再用完整编译确认上游插件依赖没有变化。
 - Release 会额外上传 `Packages-*.txt` 记录 Plus 版外部插件仓库、分支和 commit，方便排查 OpenClash / PassWall2 上游变更导致的编译问题。
 
@@ -240,7 +247,7 @@ Releases 页面每个版本包含以下文件（PURE 与 PLUS 分开发布，Rel
 
 编译不会随代码提交自动触发，需通过以下方式之一：
 
-- **手动全量编译**：Actions → `QCA-ALL` → Run workflow，同时构建 PURE 与 PLUS 两个版本。
+- **手动编译**：Actions → `QCA-ALL` → Run workflow（本 fork 只构建 PLUS；建议先 `TEST=true` 出 .config 核对再完整编译）。
 - **配置验证**：Actions → `WRT-TEST`，可选择 `PROFILE` 并勾选 `TEST=true`，仅生成最终 `.config` 不编译固件，几分钟出结果。
 - **每日自动编译**：每天早上 6 点（北京时间）由 `Auto-Clean` 清理旧产物后自动触发。
 
