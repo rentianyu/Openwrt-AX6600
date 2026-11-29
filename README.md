@@ -60,7 +60,7 @@ OpenWrt / AX6600 / IPQ6010 / JDCloud RE-CS-02 / PPE / Router Firmware / Cloud Bu
 | **编译时间** | 显示的时间为编译开始时间，用于对应上游源码版本 |
 | **版本划分** | 本 fork **只构建 `PLUS` 版**（下文 PURE 相关说明保留供参考） |
 | **基础功能** | 纯净版保持当前轻量配置，包含完整网络功能栈 |
-| **扩展插件** | Plus 版集成 OpenClash、ttyd 终端、UPnP、分区扩容（partexp）、网络唤醒（wolultra），并额外加入 Tailscale / frpc / cloudflared；**不含 PassWall2（与 OpenClash 冲突）、Docker、AdGuard Home、DDNS、WireGuard、Samba、USB 打印组件** |
+| **扩展插件** | Plus 版集成 OpenClash、ttyd 终端、UPnP、分区扩容（partexp），并额外加入 Tailscale / frpc / cloudflared；**不含 PassWall2（与 OpenClash 冲突）、Docker、AdGuard Home、DDNS、WireGuard、Samba、USB 打印组件** |
 | **硬件平台** | 基于 QUALCOMMAX（IPQ6010）架构 |
 | **性能优化** | 针对 IPQ6010 平台进行网络性能调优 |
 
@@ -69,7 +69,7 @@ OpenWrt / AX6600 / IPQ6010 / JDCloud RE-CS-02 / PPE / Router Firmware / Cloud Bu
 | 版本 | 适合人群 | 预置内容 |
 |------|----------|----------|
 | `PURE` 纯净版 | 希望系统轻量、稳定，按需自行安装插件的用户 | 保持当前配置，预装基础网络与常用管理插件 |
-| `PLUS` 版 | 本 fork 唯一版本 | OpenClash、ttyd 终端、UPnP、分区扩容（partexp）、网络唤醒（wolultra）、Tailscale、frpc、cloudflared、DoH；**已移除** PassWall2 / Docker / AdGuard / DDNS / WireGuard / Samba / USB 打印组件 |
+| `PLUS` 版 | 本 fork 唯一版本 | OpenClash、ttyd 终端、UPnP、分区扩容（partexp）、Tailscale、frpc、cloudflared、DoH；**已移除** PassWall2 / Docker / AdGuard / DDNS / WireGuard / Samba / USB 打印组件 |
 
 > 💡 Releases 中的文件名会包含 `pure` 或 `plus`，请按需求下载对应版本。
 
@@ -201,7 +201,7 @@ Releases 页面每个版本包含以下文件（PURE 与 PLUS 分开发布，Rel
 ### 版本与验证建议
 
 - `PURE`：推荐作为日常稳定版，保持当前轻量配置。
-- `PLUS`：本 fork 的 PLUS 版集成 OpenClash、ttyd、UPnP、partexp、wolultra、Tailscale、frpc、cloudflared、DoH；已裁掉 PassWall2 / Docker / AdGuard / DDNS / WireGuard / Samba / 打印组件，体积与内存占用均低于上游 PLUS。
+- `PLUS`：本 fork 的 PLUS 版集成 OpenClash、ttyd、UPnP、partexp、Tailscale、frpc、cloudflared、DoH；已裁掉 PassWall2 / Docker / AdGuard / DDNS / WireGuard / Samba / 打印组件，体积与内存占用均低于上游 PLUS。
 - 手动测试时可在 `WRT-TEST` 工作流选择 `PROFILE=PURE` 或 `PROFILE=PLUS`；建议 Plus 版发布前至少先用 `TEST=true` 生成最终 `.config`，再用完整编译确认上游插件依赖没有变化。
 - Release 会额外上传 `Packages-*.txt` 记录 Plus 版外部插件仓库、分支和 commit，方便排查 OpenClash 上游变更导致的编译问题。
 
